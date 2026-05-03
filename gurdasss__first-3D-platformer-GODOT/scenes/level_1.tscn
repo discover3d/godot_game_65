@@ -1,0 +1,37 @@
+[gd_scene load_steps=5 format=3 uid="uid://cmrmwikjsvff6"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_vd50k"]
+size = Vector3(5, 0.5, 5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_hetm6"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_mofxt"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kyhvs"]
+
+[node name="Level1" type="Node3D"]
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.907777, 0.419452, 0, -0.419452, 0.907777, 0, 1.96089, 2.65849)
+
+[node name="Floor" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, 0)
+metadata/_edit_group_ = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+shape = SubResource("BoxShape3D_vd50k")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+transform = Transform3D(5, 0, 0, 0, 0.5, 0, 0, 0, 5, 0, 0, 0)
+mesh = SubResource("BoxMesh_hetm6")
+
+[node name="RigidBody3D" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.22898, 0)
+metadata/_edit_group_ = true
+
+[node name="Cube" type="MeshInstance3D" parent="RigidBody3D"]
+mesh = SubResource("BoxMesh_mofxt")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RigidBody3D"]
+shape = SubResource("BoxShape3D_kyhvs")
